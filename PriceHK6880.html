@@ -3,84 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>多店落單＋運費／優惠碼（$6,800 進階定制版）</title>
+  <title>多店進階定制版（$6,880）</title>
   <style>
-    :root { --bg:#f4f5f7; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; }
+    :root { --bg:#f3f4f6; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --accent:#1d4ed8; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 104px; }
-    header { background: var(--card); border-bottom: 1px solid var(--line); padding: 16px; }
-    h1 { margin: 0; font-size: 18px; }
-    .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .wrap { max-width: 760px; margin: 14px auto; padding: 0 14px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-    select, input { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 14px; }
-    .qty button { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
-    .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-    .btn { background: var(--ink); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 600; cursor: pointer; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 116px; }
+    header { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 18px 16px; }
+    header h1 { margin: 0; font-size: 19px; }
+    header p { margin: 4px 0 0; font-size: 12px; color: #cbd5e1; }
+    .wrap { max-width: 860px; margin: 14px auto; padding: 0 14px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    select, input { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; font-size: 14px; background: #fff; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .pic { width: 100%; height: 140px; object-fit: cover; display: block; }
+    .body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .name { font-weight: 700; font-size: 15px; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); }
+    .qty { display: flex; align-items: center; gap: 6px; }
+    .qty button { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
+    .notice { font-size: 12px; color: var(--muted); background: #f8fafc; border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 8px; margin-top: 12px; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 20; }
+    .btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer; }
     .btn:disabled { background: #94a3b8; }
   </style>
 </head>
 <body>
   <header>
-    <h1>多店進階定制版示範（www.example-shop.hk）</h1>
-    <div class="sub">多分店自取／運費計算・優惠碼・PriceHK 同步（不含第三方會員及金流託管）</div>
+    <h1>$6,880 多店／進階定制版示範</h1>
+    <p>多分店自取・運費計算・禮盒加購・優惠碼・PriceHK 導流歸因（不含第三方會員及金流託管）</p>
   </header>
 
   <main class="wrap">
-    <div class="card">
-      <strong>交收與優惠設定</strong>
-      <div class="grid2">
+    <section class="panel">
+      <strong>交收、分店與優惠設定</strong>
+      <div class="grid3">
         <div>
-          <label class="sub">交收方式</label>
+          <label>分店／交收方式</label>
           <select id="mode" onchange="calc()">
-            <option value="pickup_mk">旺角門市自取（免運費）</option>
-            <option value="pickup_tst">尖沙咀門市自取（免運費）</option>
-            <option value="delivery">順豐／本地配送（滿 $500 免運，否則 +$35）</option>
+            <option value="mk">旺角門市自取（免運）</option>
+            <option value="tst">尖沙咀門市自取（免運）</option>
+            <option value="cwb">銅鑼灣門市自取（免運）</option>
+            <option value="sf">順豐／本地配送（滿 $500 免運，否則 +$35）</option>
           </select>
         </div>
         <div>
-          <label class="sub">優惠碼（測試：PRICEHK10）</label>
+          <label>包裝／加購選項</label>
+          <select id="addon" onchange="calc()">
+            <option value="0">標準簡裝（+$0）</option>
+            <option value="18">防撞氣泡＋手寫卡（+$18）</option>
+            <option value="35">節日禮盒包裝（+$35）</option>
+          </select>
+        </div>
+        <div>
+          <label>優惠碼（測試：PRICEHK10）</label>
           <input id="promo" placeholder="輸入優惠碼" oninput="calc()" />
         </div>
       </div>
-    </div>
+    </section>
 
-    <div id="items"></div>
+    <section class="products" id="products"></section>
+
+    <div class="notice">
+      留貨及交易提示：本頁只作落單及條款參考，不代收貨款；經 PriceHK 留貨按快照雙向履約，繞過平台直接搵舖之交易概與平台無關。
+    </div>
   </main>
 
   <div class="bar">
     <div>
-      <div class="sub" id="breakdown">商品 $0・運費 $0・折扣 $0</div>
-      <div style="font-size:17px;font-weight:700;" id="grand">應付 HK$0</div>
+      <div style="font-size:12px;color:#64748b;" id="subline">商品 $0・加購 $0・運費 $0・折扣 -$0</div>
+      <div style="font-size:18px;font-weight:800;" id="grand">應付 HK$0</div>
     </div>
     <button class="btn" id="waBtn" disabled>WhatsApp 落單</button>
   </div>
 
   <script>
-    const SHOP = { shop_id: "shop_multi_01", name: "多店進階示範", whatsapp: "85290000000", link_unlocked: true };
-    const ITEMS = [
-      { sku_key: "m_01", name: "皇牌修護精華 50ml", price: 320 },
-      { sku_key: "m_02", name: "深層鎖水面膜 2盒", price: 240 },
-      { sku_key: "m_03", name: "防曬隔離霜 60ml", price: 195 }
+    const svg = (t, a, b) => "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${a}"/><stop offset="100%" stop-color="${b}"/></linearGradient></defs><rect width="400" height="240" fill="url(#g)"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="sans-serif">${t}</text></svg>`
+    );
+
+    const SHOP = { shop_id: "shop_6880_demo", name: "多店進階示範", whatsapp: "85290000000", link_unlocked: true };
+    const GOODS = [
+      { sku_key: "vip_01", name: "皇牌修護精華 50ml", price: 320, img: svg("REPAIR 50ML", "#1d4ed8", "#3b82f6") },
+      { sku_key: "vip_02", name: "深層鎖水面膜 2盒", price: 240, img: svg("HYDRA 2BOX", "#0369a1", "#0ea5e9") },
+      { sku_key: "vip_03", name: "防曬隔離霜 60ml", price: 195, img: svg("UV SHIELD", "#334155", "#64748b") }
     ];
+
     const cart = {};
     const refId = new URLSearchParams(location.search).get("ref") || "direct_shop";
 
-    function renderItems() {
-      const box = document.getElementById("items");
+    function render() {
+      const box = document.getElementById("products");
       box.innerHTML = "";
-      ITEMS.forEach(p => {
+      GOODS.forEach(p => {
         const q = cart[p.sku_key] || 0;
         const el = document.createElement("div");
-        el.className = "card row";
+        el.className = "card";
         el.innerHTML = `
-          <div><strong>${p.name}</strong><div class="sub">HK$${p.price}</div></div>
-          <div class="qty">
-            <button onclick="chg('${p.sku_key}',-1)">-</button>
-            <span style="margin:0 8px;">${q}</span>
-            <button onclick="chg('${p.sku_key}',1)">+</button>
+          <img class="pic" src="${p.img}" alt="${p.name}" />
+          <div class="body">
+            <div class="name">${p.name}</div>
+            <div class="row">
+              <strong>HK$${p.price}</strong>
+              <div class="qty">
+                <button onclick="chg('${p.sku_key}',-1)">-</button>
+                <span style="min-width:18px;text-align:center;font-weight:700;">${q}</span>
+                <button onclick="chg('${p.sku_key}',1)">+</button>
+              </div>
+            </div>
           </div>
         `;
         box.appendChild(el);
@@ -90,32 +122,33 @@
 
     function calc() {
       let sub = 0, lines = [];
-      ITEMS.forEach(p => {
+      GOODS.forEach(p => {
         const q = cart[p.sku_key] || 0;
-        if (q > 0) { sub += p.price * q; lines.push(`- ${p.name} x${q} ($${p.price * q})`); }
+        if (q > 0) { sub += p.price * q; lines.push(`- ${p.name} x${q} = $${p.price * q}`); }
       });
-      const mode = document.getElementById("mode").value;
-      const ship = (mode === "delivery" && sub > 0 && sub < 500) ? 35 : 0;
+      const modeEl = document.getElementById("mode");
+      const addonEl = document.getElementById("addon");
+      const addon = sub > 0 ? Number(addonEl.value) : 0;
+      const ship = (modeEl.value === "sf" && sub > 0 && sub < 500) ? 35 : 0;
       const code = document.getElementById("promo").value.trim().toUpperCase();
       const disc = (code === "PRICEHK10" && sub > 0) ? Math.round(sub * 0.1) : 0;
-      const grand = Math.max(0, sub + ship - disc);
+      const grand = Math.max(0, sub + addon + ship - disc);
 
-      document.getElementById("breakdown").textContent = `商品 $${sub}・運費 $${ship}・折扣 -$${disc}`;
+      document.getElementById("subline").textContent = `商品 $${sub}・加購 $${addon}・運費 $${ship}・折扣 -$${disc}`;
       document.getElementById("grand").textContent = `應付 HK$${grand}`;
 
       const btn = document.getElementById("waBtn");
-      btn.disabled = sub === 0;
+      btn.disabled = sub === 0 || !SHOP.link_unlocked;
       btn.onclick = () => {
-        const modeText = document.getElementById("mode").selectedOptions[0].text;
         const msg = encodeURIComponent(
-          `落單（${SHOP.name}）\n${lines.join("\n")}\n交收：${modeText}\n折扣：-$${disc}\n總額：HK$${grand}\n來源：${refId}`
+          `落單（${SHOP.name}）\n${lines.join("\n")}\n交收：${modeEl.selectedOptions[0].text}\n加購：${addonEl.selectedOptions[0].text}\n折扣：-$${disc}\n應付：HK$${grand}\n來源：${refId}`
         );
         window.open(`https://wa.me/${SHOP.whatsapp}?text=${msg}`, "_blank");
       };
     }
 
-    window.chg = (k, d) => { cart[k] = Math.max(0, (cart[k] || 0) + d); renderItems(); };
-    renderItems();
+    window.chg = (k, d) => { cart[k] = Math.max(0, (cart[k] || 0) + d); render(); };
+    render();
   </script>
 </body>
 </html>
