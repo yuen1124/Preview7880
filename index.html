@@ -40,12 +40,12 @@
   <div class="demo-banner" id="banner"></div>
   <header>
     <div class="nav">
-      <div class="brand">GlowHK Flagship</div>
+      <div class="brand">GlowHK Flagship · HK$7,880</div>
       <div class="tabs" id="tabs"></div>
-      <div class="lang-toggle">
-        <button class="lang-btn active" data-lang="zh">繁</button>
-        <button class="lang-btn" data-lang="cn">簡</button>
-        <button class="lang-btn" data-lang="en">EN</button>
+      <div class="lang-toggle" id="langToggle">
+        <button type="button" class="lang-btn active" data-lang="zh">繁</button>
+        <button type="button" class="lang-btn" data-lang="cn">簡</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
   </header>
@@ -72,14 +72,14 @@
     <section class="page" id="page-book">
       <div class="form-box">
         <h3 id="bookTitle" style="margin-bottom:12px;"></h3>
-        <label id="lblName"></label><input id="inName" type="text" />
-        <label id="lblBranch"></label>
+        <label id="lblName" for="inName"></label><input id="inName" type="text" />
+        <label id="lblBranch" for="inBranch"></label>
         <select id="inBranch">
           <option>銅鑼灣旗艦店 / Causeway Bay</option>
           <option>旺角分店 / Mong Kok</option>
         </select>
-        <label id="lblItem"></label><input id="inItem" type="text" />
-        <button class="btn wa" id="bookBtn" style="width:100%;"></button>
+        <label id="lblItem" for="inItem"></label><input id="inItem" type="text" />
+        <button type="button" class="btn wa" id="bookBtn" style="width:100%;"></button>
       </div>
     </section>
   </main>
@@ -90,8 +90,8 @@
       <p id="mDesc" style="color:var(--muted);margin-bottom:12px;"></p>
       <div id="mPrice" style="font-size:1.3rem;font-weight:800;color:var(--accent);margin-bottom:16px;"></div>
       <div style="display:flex;gap:10px;">
-        <a class="btn wa" id="mWa" target="_blank" rel="noopener" style="flex:1;"></a>
-        <button class="btn" id="mClose" style="background:#334155;color:#fff;"></button>
+        <a class="btn wa" id="mWa" target="_blank" rel="noopener noreferrer" style="flex:1;"></a>
+        <button type="button" class="btn" id="mClose" style="background:#334155;color:#fff;"></button>
       </div>
     </div>
   </div>
@@ -106,7 +106,7 @@
       zh: {
         banner: "LIVE DEMO 樣板｜品牌擴展餐 HK$7,880（15 個工作天內）：多頁式架構＋繁/簡/EN 三語＋倒數優惠＋產品詳情彈窗＋進階留貨表單",
         tabs: { home: "首頁", products: "商品中心 (120款上限)", book: "留貨／預約" },
-        promoTitle: "限時禮遇：全場買滿 HK$500 再減 HK$50",
+        promoTitle: "品牌擴展餐 HK$7,880 · 限時禮遇：全場滿 HK$500 再減 HK$50",
         promoDesc: "包含 PriceHK 區域推薦位（首 3 個月）· 支援 Google Sheets 自動同步",
         homeHeading: "精選推薦（點擊查看詳情彈窗）",
         prodHeading: "品牌商品總覽（示範版）",
@@ -117,7 +117,7 @@
       cn: {
         banner: "LIVE DEMO 样板｜品牌扩展餐 HK$7,880（15 个工作日内）：多页式架构＋繁/简/EN 三语＋倒数优惠＋产品详情弹窗＋进阶留货表单",
         tabs: { home: "首页", products: "商品中心 (120款上限)", book: "留货／预约" },
-        promoTitle: "限时礼遇：全场满 HK$500 再减 HK$50",
+        promoTitle: "品牌扩展餐 HK$7,880 · 限时礼遇：全场满 HK$500 再减 HK$50",
         promoDesc: "包含 PriceHK 区域推荐位（首 3 个月）· 支持 Google Sheets 自动同步",
         homeHeading: "精选推荐（点击查看详情弹窗）",
         prodHeading: "品牌商品总览（示范版）",
@@ -128,7 +128,7 @@
       en: {
         banner: "LIVE DEMO | Growth Brand Plan HK$7,880 (15 business days): Multi-page + ZH/CN/EN + Countdown + Product Modal + Reservation Form",
         tabs: { home: "Home", products: "Catalog (up to 120)", book: "Reserve" },
-        promoTitle: "Limited Offer: HK$50 Off Orders Over HK$500",
+        promoTitle: "Growth Plan HK$7,880 · Limited Offer: HK$50 Off Orders Over HK$500",
         promoDesc: "Includes PriceHK regional spotlight (first 3 months) · Google Sheets auto-sync",
         homeHeading: "Spotlight Picks (Tap for Detail Modal)",
         prodHeading: "Full Brand Catalog (Demo)",
@@ -144,18 +144,25 @@
       { emoji: "🎁", price: "HK$499", zh: ["皇牌旅遊護膚套裝", "自由行必買禮盒裝。"], cn: ["皇牌旅游护肤套装", "自由行必买礼盒装。"], en: ["Travel Essentials Gift Set", "Best-selling tourist gift box."] }
     ];
 
+    function escapeText(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
     function makeCards(t) {
       return ITEMS.map((it, i) => `
         <div class="card">
-          <div class="thumb">${it.emoji}</div>
-          <strong>${it[lang][0]}</strong>
-          <div style="color:var(--accent);font-weight:800;">${it.price}</div>
-          <button class="btn" data-idx="${i}">${t.detail}</button>
+          <div class="thumb">${escapeText(it.emoji)}</div>
+          <strong>${escapeText(it[lang][0])}</strong>
+          <div style="color:var(--accent);font-weight:800;">${escapeText(it.price)}</div>
+          <button type="button" class="btn" data-idx="${i}">${escapeText(t.detail)}</button>
         </div>`).join("");
     }
 
     function render() {
       const t = UI[lang];
+      document.documentElement.lang = lang === "en" ? "en" : (lang === "cn" ? "zh-CN" : "zh-HK");
       document.getElementById("banner").textContent = t.banner;
       document.getElementById("promoTitle").textContent = t.promoTitle;
       document.getElementById("promoDesc").textContent = t.promoDesc;
@@ -170,14 +177,14 @@
       document.getElementById("mClose").textContent = t.close;
 
       document.getElementById("tabs").innerHTML = Object.entries(t.tabs).map(([k, v]) =>
-        `<button class="tab-btn ${page === k ? "active" : ""}" data-page="${k}">${v}</button>`
+        `<button type="button" class="tab-btn ${page === k ? "active" : ""}" data-page="${escapeText(k)}">${escapeText(v)}</button>`
       ).join("");
 
       document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === `page-${page}`));
       const html = makeCards(t);
       document.getElementById("homeGrid").innerHTML = html;
       document.getElementById("prodGrid").innerHTML = html;
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("#langToggle .lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     }
 
     let sec = 86399;
@@ -189,7 +196,7 @@
       document.getElementById("timer").textContent = `${h}:${m}:${s}`;
     }, 1000);
 
-    document.querySelector(".lang-toggle").addEventListener("click", e => {
+    document.getElementById("langToggle").addEventListener("click", e => {
       const b = e.target.closest(".lang-btn"); if (b) { lang = b.dataset.lang; render(); }
     });
     document.getElementById("tabs").addEventListener("click", e => {
@@ -198,7 +205,8 @@
     document.addEventListener("click", e => {
       const b = e.target.closest("[data-idx]");
       if (b) {
-        const it = ITEMS[b.dataset.idx];
+        const it = ITEMS[Number(b.dataset.idx)];
+        if (!it) return;
         document.getElementById("mTitle").textContent = it[lang][0];
         document.getElementById("mDesc").textContent = it[lang][1];
         document.getElementById("mPrice").textContent = it.price;
@@ -213,7 +221,7 @@
       const name = document.getElementById("inName").value || "Guest";
       const branch = document.getElementById("inBranch").value;
       const item = document.getElementById("inItem").value || "General";
-      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(`Reservation: ${name} | ${branch} | ${item}`)}`, "_blank");
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(`Reservation: ${name} | ${branch} | ${item}`)}`, "_blank", "noopener,noreferrer");
     });
 
     render();
