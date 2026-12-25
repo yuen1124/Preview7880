@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowHK Flagship｜PriceHK 品牌擴展餐 HK$7,880 樣板</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --surface: #111827; --text: #f8fafc; --muted: #94a3b8; --accent: #f59e0b; --wa: #22c55e; --border: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .demo-banner { background: #f59e0b; color: #0f172a; font-size: 0.82rem; font-weight: 700; text-align: center; padding: 8px 12px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+    .tab-btn.active { color: var(--text); border-color: var(--accent); background: rgba(245,158,11,0.12); }
+    .lang-toggle { display: flex; gap: 4px; }
+    .lang-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
+    .lang-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 700; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    .promo { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .countdown { font-size: 1.3rem; font-weight: 800; color: var(--accent); background: rgba(245,158,11,0.12); padding: 10px 16px; border-radius: 12px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .thumb { height: 120px; border-radius: 10px; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; }
+    .btn { background: var(--accent); color: #0f172a; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
+    .btn.wa { background: var(--wa); color: #0f172a; }
+    .form-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; max-width: 560px; }
+    input, select { width: 100%; padding: 10px; margin: 6px 0 14px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 40; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; max-width: 440px; width: 100%; }
+    footer { border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.84rem; padding: 24px 16px; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner" id="banner"></div>
+  <header>
+    <div class="nav">
+      <div class="brand">GlowHK Flagship</div>
+      <div class="tabs" id="tabs"></div>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="zh">繁</button>
+        <button class="lang-btn" data-lang="cn">簡</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="promo">
+      <div>
+        <h2 id="promoTitle"></h2>
+        <p id="promoDesc" style="color:var(--muted);margin-top:6px;"></p>
+      </div>
+      <div class="countdown" id="timer">--:--:--</div>
+    </div>
+
+    <section class="page active" id="page-home">
+      <h3 id="homeHeading" style="margin-bottom:14px;"></h3>
+      <div class="grid" id="homeGrid"></div>
+    </section>
+
+    <section class="page" id="page-products">
+      <h3 id="prodHeading" style="margin-bottom:14px;"></h3>
+      <div class="grid" id="prodGrid"></div>
+    </section>
+
+    <section class="page" id="page-book">
+      <div class="form-box">
+        <h3 id="bookTitle" style="margin-bottom:12px;"></h3>
+        <label id="lblName"></label><input id="inName" type="text" />
+        <label id="lblBranch"></label>
+        <select id="inBranch">
+          <option>銅鑼灣旗艦店 / Causeway Bay</option>
+          <option>旺角分店 / Mong Kok</option>
+        </select>
+        <label id="lblItem"></label><input id="inItem" type="text" />
+        <button class="btn wa" id="bookBtn" style="width:100%;"></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="mTitle" style="margin-bottom:8px;"></h3>
+      <p id="mDesc" style="color:var(--muted);margin-bottom:12px;"></p>
+      <div id="mPrice" style="font-size:1.3rem;font-weight:800;color:var(--accent);margin-bottom:16px;"></div>
+      <div style="display:flex;gap:10px;">
+        <a class="btn wa" id="mWa" target="_blank" rel="noopener" style="flex:1;"></a>
+        <button class="btn" id="mClose" style="background:#334155;color:#fff;"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+
+  <script>
+    const WHATSAPP_PHONE = "85200000000";
+    let lang = "zh", page = "home";
+
+    const UI = {
+      zh: {
+        banner: "LIVE DEMO 樣板｜品牌擴展餐 HK$7,880（15 個工作天內）：多頁式架構＋繁/簡/EN 三語＋倒數優惠＋產品詳情彈窗＋進階留貨表單",
+        tabs: { home: "首頁", products: "商品中心 (120款上限)", book: "留貨／預約" },
+        promoTitle: "限時禮遇：全場買滿 HK$500 再減 HK$50",
+        promoDesc: "包含 PriceHK 區域推薦位（首 3 個月）· 支援 Google Sheets 自動同步",
+        homeHeading: "精選推薦（點擊查看詳情彈窗）",
+        prodHeading: "品牌商品總覽（示範版）",
+        detail: "查看詳情", waOrder: "WhatsApp 留貨", close: "關閉",
+        bookTitle: "預約到店留貨", lblName: "稱呼", lblBranch: "取貨分店", lblItem: "想留貨之產品", bookBtn: "透過 WhatsApp 提交預約",
+        footer: "PriceHK × AI Lab HK「品牌擴展餐（HK$7,880）」示範樣板｜不代收貨款｜直客 0 抽佣｜包 3 次微調及 2 個月技術支援"
+      },
+      cn: {
+        banner: "LIVE DEMO 样板｜品牌扩展餐 HK$7,880（15 个工作日内）：多页式架构＋繁/简/EN 三语＋倒数优惠＋产品详情弹窗＋进阶留货表单",
+        tabs: { home: "首页", products: "商品中心 (120款上限)", book: "留货／预约" },
+        promoTitle: "限时礼遇：全场满 HK$500 再减 HK$50",
+        promoDesc: "包含 PriceHK 区域推荐位（首 3 个月）· 支持 Google Sheets 自动同步",
+        homeHeading: "精选推荐（点击查看详情弹窗）",
+        prodHeading: "品牌商品总览（示范版）",
+        detail: "查看详情", waOrder: "WhatsApp 留货", close: "关闭",
+        bookTitle: "预约到店留货", lblName: "称呼", lblBranch: "取货分店", lblItem: "想留货的产品", bookBtn: "通过 WhatsApp 提交预约",
+        footer: "PriceHK × AI Lab HK「品牌扩展餐（HK$7,880）」示范样板｜不代收货款｜直客 0 抽佣｜包 3 次微调及 2 个月技术支援"
+      },
+      en: {
+        banner: "LIVE DEMO | Growth Brand Plan HK$7,880 (15 business days): Multi-page + ZH/CN/EN + Countdown + Product Modal + Reservation Form",
+        tabs: { home: "Home", products: "Catalog (up to 120)", book: "Reserve" },
+        promoTitle: "Limited Offer: HK$50 Off Orders Over HK$500",
+        promoDesc: "Includes PriceHK regional spotlight (first 3 months) · Google Sheets auto-sync",
+        homeHeading: "Spotlight Picks (Tap for Detail Modal)",
+        prodHeading: "Full Brand Catalog (Demo)",
+        detail: "View Details", waOrder: "Reserve on WhatsApp", close: "Close",
+        bookTitle: "In-Store Reservation", lblName: "Your Name", lblBranch: "Pickup Branch", lblItem: "Product Name", bookBtn: "Submit via WhatsApp",
+        footer: "PriceHK × AI Lab HK Growth Plan (HK$7,880) Demo | No payment custody | 0% direct commission | 3 revisions & 2-mo support"
+      }
+    };
+
+    const ITEMS = [
+      { emoji: "💎", price: "HK$380", zh: ["修護逆齡精華 50ml", "高濃度胜肽，旗艦主打款。"], cn: ["修护逆龄精华 50ml", "高浓度胜肽，旗舰主打款。"], en: ["Age-Defense Serum 50ml", "Concentrated peptide flagship formula."] },
+      { emoji: "🧴", price: "HK$198", zh: ["舒敏屏障乳液 100ml", "專為轉季泛紅肌膚設計。"], cn: ["舒敏屏障乳液 100ml", "专为换季泛红肌肤设计。"], en: ["Barrier Repair Lotion 100ml", "Designed for sensitive skin."] },
+      { emoji: "🎁", price: "HK$499", zh: ["皇牌旅遊護膚套裝", "自由行必買禮盒裝。"], cn: ["皇牌旅游护肤套装", "自由行必买礼盒装。"], en: ["Travel Essentials Gift Set", "Best-selling tourist gift box."] }
+    ];
+
+    function makeCards(t) {
+      return ITEMS.map((it, i) => `
+        <div class="card">
+          <div class="thumb">${it.emoji}</div>
+          <strong>${it[lang][0]}</strong>
+          <div style="color:var(--accent);font-weight:800;">${it.price}</div>
+          <button class="btn" data-idx="${i}">${t.detail}</button>
+        </div>`).join("");
+    }
+
+    function render() {
+      const t = UI[lang];
+      document.getElementById("banner").textContent = t.banner;
+      document.getElementById("promoTitle").textContent = t.promoTitle;
+      document.getElementById("promoDesc").textContent = t.promoDesc;
+      document.getElementById("homeHeading").textContent = t.homeHeading;
+      document.getElementById("prodHeading").textContent = t.prodHeading;
+      document.getElementById("bookTitle").textContent = t.bookTitle;
+      document.getElementById("lblName").textContent = t.lblName;
+      document.getElementById("lblBranch").textContent = t.lblBranch;
+      document.getElementById("lblItem").textContent = t.lblItem;
+      document.getElementById("bookBtn").textContent = t.bookBtn;
+      document.getElementById("footer").textContent = t.footer;
+      document.getElementById("mClose").textContent = t.close;
+
+      document.getElementById("tabs").innerHTML = Object.entries(t.tabs).map(([k, v]) =>
+        `<button class="tab-btn ${page === k ? "active" : ""}" data-page="${k}">${v}</button>`
+      ).join("");
+
+      document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === `page-${page}`));
+      const html = makeCards(t);
+      document.getElementById("homeGrid").innerHTML = html;
+      document.getElementById("prodGrid").innerHTML = html;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    }
+
+    let sec = 86399;
+    setInterval(() => {
+      sec = sec > 0 ? sec - 1 : 86399;
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      document.getElementById("timer").textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    document.querySelector(".lang-toggle").addEventListener("click", e => {
+      const b = e.target.closest(".lang-btn"); if (b) { lang = b.dataset.lang; render(); }
+    });
+    document.getElementById("tabs").addEventListener("click", e => {
+      const b = e.target.closest(".tab-btn"); if (b) { page = b.dataset.page; render(); }
+    });
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-idx]");
+      if (b) {
+        const it = ITEMS[b.dataset.idx];
+        document.getElementById("mTitle").textContent = it[lang][0];
+        document.getElementById("mDesc").textContent = it[lang][1];
+        document.getElementById("mPrice").textContent = it.price;
+        const wa = document.getElementById("mWa");
+        wa.textContent = UI[lang].waOrder;
+        wa.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(it[lang][0] + " (" + it.price + ")")}`;
+        document.getElementById("modalBg").classList.add("open");
+      }
+    });
+    document.getElementById("mClose").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
+    document.getElementById("bookBtn").addEventListener("click", () => {
+      const name = document.getElementById("inName").value || "Guest";
+      const branch = document.getElementById("inBranch").value;
+      const item = document.getElementById("inItem").value || "General";
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(`Reservation: ${name} | ${branch} | ${item}`)}`, "_blank");
+    });
+
+    render();
+  </script>
+</body>
+</html>
